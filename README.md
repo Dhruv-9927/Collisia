@@ -29,13 +29,13 @@ With over **36,500 tracked space debris fragments** larger than 10 cm and tens o
 
 ---
 
-## ⚡ Core Capabilities
+##  Core Capabilities
 
-### 1. 🛰️ Real-Time SGP4 Trajectory Propagation
+### 1.  Real-Time SGP4 Trajectory Propagation
 - Ingests 800+ live spacecraft and lethal debris ephemerides across multiple orbital regimes (Starlink mega-constellations, Cosmos-2251 breakup fragments, Iridium-33 debris, Space Stations).
 - Propagates future state vectors $(\vec{r}, \vec{v})$ over a 72-hour operational window using `sgp4` numerical perturbation theory (accounting for Earth oblateness $J_2-J_4$, atmospheric drag $B^*$, and solar/lunar gravitational perturbations).
 
-### 2. 🛡️ NASA CARA-Compliant Conjunction Screening
+### 2.  NASA CARA-Compliant Conjunction Screening
 - **Dual-Stage Screening Pipeline**:
   1. *Apogee/Perigee Orbital Altitude Pre-Filter*: Prunes $300,000+$ object pairs down to candidate pairs within intersecting altitude shells ($\Delta h \le 50\text{ km}$).
   2. *Fine Temporal Euclidean Screening*: Evaluates true 3D Euclidean distances at 120-second timesteps to compute the exact **Time of Closest Approach (TCA)** and minimum miss distance ($d_{\text{min}}$).
@@ -44,38 +44,38 @@ With over **36,500 tracked space debris fragments** larger than 10 cm and tens o
   - <span style="color:#ffaa00;">🟡 **AMBER ALERT (Warning)**</span>: $10^{-5} \le P_c < 10^{-4}$ or $d_{\text{min}} \le 5.0\text{ km}$ $\rightarrow$ Elevated Monitoring.
   - <span style="color:#00ff88;">🟢 **GREEN (Nominal)**</span>: $P_c < 10^{-5}$ $\rightarrow$ Safe orbital passage.
 
-### 3. 💥 Kessler Syndrome AI Cascade Simulator
+### 3.  Kessler Syndrome AI Cascade Simulator
 - Recreates hypervelocity kinetic impacts (e.g. 11.7 km/s catastrophic collisions).
 - Simulates NASA Standard Breakup Model fragment generation, spawning 120+ relativistic debris shards with stochastic velocity perturbations ($\Delta \vec{v}$).
 - Computes orbital dispersion clouds and outputs a **24-Hour Cascade Risk Timeline** projecting secondary collision probability density across LEO altitudes.
 
-### 4. 🚀 Autonomous Delta-v Collision Avoidance Maneuver Engine
+### 4.  Autonomous Delta-v Collision Avoidance Maneuver Engine
 - Automatically synthesizes impulsive **Prograde / Retrograde Delta-v ($\Delta \vec{v}$)** burn solutions.
 - Enforces strict satellite propulsion constraints:
   - Fuel budget tracking ($\text{kg}$ propellant consumed via Tsiolkovsky rocket equation).
   - Minimum miss distance threshold enforcement ($d_{\text{post}} > 25\text{ km}$).
   - Optimization of burn epoch ($T_{\text{burn}} = \text{TCA} - 3.0\text{ hr}$).
 
-### 5. 🎮 Aerospace Command Console HUD (100% Full-Bleed Spatial Canvas)
+### 5.  Aerospace Command Console HUD (100% Full-Bleed Spatial Canvas)
 - **Zero-Overlap Aerospace UI**: Floating frosted-glass tactical decks with mission counters, collapsible telemetry sidebars, and 72-hour chronos time-scrubber.
 - **Dynamic 60 FPS Laser Intercept Tracking**: Live vertex updating in WebGL — threat lines stick firmly to satellites without spatial drift.
 - **1-Click Reversible View Switcher**: Instant zero-state-loss toggling between **Command Deck HUD** and **Classic 3-Panel** layout.
 
-### 6. 🚪 4K Earth Shutter Airlock Landing Page
+### 6.  4K Earth Shutter Airlock Landing Page
 - Photorealistic 4K Earth & satellite backdrop with deep space vignette.
 - **Real-Time Physical Drag-to-Slide Physics**: Click and drag upward with mouse or touch to physically lift the pneumatic blast shutter into the console.
 
-### 7. 👁️ "God's Eye" Tactical Intercept Camera
+### 7.  "God's Eye" Tactical Intercept Camera
 - Cinematic Hollywood-grade close-up camera focusing directly on the conjunction encounter plane.
 - Real-time display of relative velocity vectors ($\vec{v}_1, \vec{v}_2$), orbital inclination planes, and live Euclidean distance readouts.
 
-### 8. 📡 2D Polar Orbital Radar & Mobile Defense Alerts
+### 8.  2D Polar Orbital Radar & Mobile Defense Alerts
 - Interactive 2D SVG Polar Radar with orbital regime range rings (LEO / MEO / GEO) and hover telemetry tooltips.
 - Fully responsive mobile alert view for continuous mission control synchronization.
 
 ---
 
-## 🏗️ System Architecture
+## System Architecture
 
 ```
                                   ┌────────────────────────┐
@@ -119,7 +119,7 @@ With over **36,500 tracked space debris fragments** larger than 10 cm and tens o
 
 ---
 
-## 📐 Orbital Mechanics & Mathematical Formulations
+##  Orbital Mechanics & Mathematical Formulations
 
 ### 1. SGP4 State Propagation
 Orbital state vectors are propagated from mean Keplerian elements using standard SGP4/SDP4 models:
@@ -143,7 +143,7 @@ Where $I_{\text{sp}} = 300\text{ s}$ (hydrazine/monopropellant thrusters), $g_0 
 
 ---
 
-## 🚀 Getting Started
+##  Getting Started
 
 ### Prerequisites
 - **Python**: `3.10` or higher
@@ -224,7 +224,7 @@ npm run dev
 
 ---
 
-## 📂 Repository Structure
+##  Repository Structure
 
 ```
 Collisia/
@@ -268,7 +268,7 @@ Collisia/
 
 ---
 
-## 🛰️ Tech Stack
+##  Tech Stack
 
 <div align="center">
 
@@ -284,13 +284,13 @@ Collisia/
 
 ---
 
-## 📄 License
+##  License
 
 Distributed under the **MIT License**. See `LICENSE` for details.
 
 ---
 
-## 🌐 Acknowledgments & Data Sources
+##  Acknowledgments & Data Sources
 
 - **[CelesTrak](https://celestrak.org/)** — Dr. T.S. Kelso for public satellite ephemeris data.
 - **[NASA CARA](https://www.nasa.gov/)** — Conjunction Assessment Risk Analysis guidelines and Foster (1992) formulations.
